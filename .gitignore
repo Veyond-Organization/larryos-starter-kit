@@ -1,0 +1,14 @@
+# Secrets never enter git.
+.env
+.env.*
+secrets/
+*.pem
+*.key
+
+# Personal Claude Code settings for this folder stay on this computer.
+.claude/settings.local.json
+
+# System files.
+.DS_Store
+Thumbs.db
+desktop.ini
