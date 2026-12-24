@@ -17,5 +17,4 @@ Waiting for the second quote from a carpenter.
 
 ## Where things live
 
-- Quotes: `quotes/` in this folder.
 - Finished work: `LOG.md` in this folder.

@@ -20,17 +20,13 @@ This folder is a LarryOS: one orchestrator, a small team, skills, memory and gua
 
 @guardrails/GUARDRAILS.md
 
-## Memory
-
-@memory/MEMORY.md
-
 ## The team
 
 @TEAM.md
 
 ## How this folder is organised
 
-- **The top of this folder holds only what runs LarryOS:** this file, the files it imports, `.claude/`, `memory/`, `guardrails/`, `profiles/`, `recycling/` and `LOG.md`.
+- **The top of this folder holds only what runs LarryOS:** this file, the files it imports, `.claude/`, `guardrails/`, `profiles/`, `recycling/` and `LOG.md`. If Claude's own notes were moved into this folder, `memory/` too.
 - **Everything else is a subject** and lives in `initiatives/<subject>/`. A subject is anything with its own story: a client, a project, a trip, the house.
 - **Each subject folder has an entry document.** `BRIEF.md` says what the subject is, what was decided and where it stands. Work that repeats, such as monthly bookkeeping, has a `RUNBOOK.md` instead: how it is done every time.
 - **Each subject folder has its own `LOG.md`**, one dated entry per finished piece of work.
@@ -41,7 +37,7 @@ This folder is a LarryOS: one orchestrator, a small team, skills, memory and gua
 
 | File | Question it answers | What it holds |
 |---|---|---|
-| `memory/` | What is true? | Facts that stay true, such as "my accountant is called Sam". |
+| `CLAUDE.md` and auto memory | What is true? | Rules you want followed every session go in `CLAUDE.md` or a file it imports. Facts that stay true, such as "my accountant is called Sam", go in auto memory, Claude Code's own notes (`/memory` shows them). |
 | `SESSION_STATE.md` | What is moving right now? | One dated line per open piece of work, with a pointer to the detail. |
 | `LOG.md` in each subject | What did we do? | One dated entry per finished piece of work, with anything still open. |
 

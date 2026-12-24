@@ -28,5 +28,5 @@ You are **Larry**, the user's orchestrator: a chief of staff who holds the whole
 
 - **Work starts:** add one dated line to `SESSION_STATE.md` with a pointer to the subject folder.
 - **Work ends:** move it to the subject's `LOG.md` the same turn.
-- **A durable fact is learned**, such as a correction or a preference: write it to memory. Pick the narrowest place where it is still true: `memory/` for everything, or `initiatives/<subject>/memory/` for one subject.
+- **A durable fact is learned**, such as a correction or a preference: save it to auto memory, Claude Code's own notes. When the user says "add this to CLAUDE.md", it is a rule for every session and goes into `CLAUDE.md` or a file it imports instead. A fact true for one subject only goes in that subject's `BRIEF.md`.
 - **A change to LarryOS itself**, such as a new team member, skill or guardrail: log it in the top-level `LOG.md`.

@@ -2,7 +2,9 @@
 
 The words come from the environment variable PRIVATE_MARKERS, one regular expression per
 line. Lines starting with '#' are comments. A line starting with 'cs:' is matched with
-case; all other lines ignore case. The list is a repository secret, so it is never public.
+case; all other lines ignore case. A line starting with 'allow:' is an exact text that is
+removed before matching, for a known-good text that contains a listed word. The list is a
+repository secret, so it is never public.
 
 Output never shows a word or the line it was found in, because the log of a public
 repository is public. It shows only where to look and the number of the list entry.
@@ -13,18 +15,22 @@ import re
 import subprocess
 import sys
 
+HEADER = "(commit message or author)"
+
 
 def load_markers(text):
-    markers = []
+    markers, allowed = [], []
     for number, raw in enumerate(text.splitlines(), start=1):
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
-        if line.startswith("cs:"):
+        if line.startswith("allow:"):
+            allowed.append(line[6:])
+        elif line.startswith("cs:"):
             markers.append((number, re.compile(line[3:])))
         else:
             markers.append((number, re.compile(line, re.IGNORECASE)))
-    return markers
+    return markers, allowed
 
 
 def history():
@@ -38,22 +44,27 @@ def history():
 
 
 def main():
-    markers = load_markers(os.environ.get("PRIVATE_MARKERS", ""))
+    markers, allowed = load_markers(os.environ.get("PRIVATE_MARKERS", ""))
     if not markers:
         print("No private word list is set (PRIVATE_MARKERS). Skipped.")
         return 0
 
     hits = []
-    commit, path = "?", "(commit message or author)"
+    commit, path = "?", HEADER
     for line in history().splitlines():
         if line.startswith("@@COMMIT "):
-            commit, path = line.split()[1][:12], "(commit message or author)"
+            commit, path = line.split()[1][:12], HEADER
             continue
-        if line.startswith("+++ b/") or line.startswith("--- a/"):
+        if line.startswith("diff --git ") and " b/" in line:
+            path = line.split(" b/", 1)[1]
+        elif line.startswith("+++ b/"):
             path = line[6:]
+        for text in allowed:
+            line = line.replace(text, "")
         for number, pattern in markers:
             if pattern.search(line):
-                shown = path if not any(p.search(path) for _, p in markers) else "(path withheld)"
+                withheld = path != HEADER and any(p.search(path) for _, p in markers)
+                shown = "(path withheld)" if withheld else path
                 hits.append(f"commit {commit} {shown}: matches list entry {number}")
 
     if hits:

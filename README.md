@@ -14,7 +14,7 @@ The book explains every part: https://initial1.com/book
 ## Start in five steps
 
 1. **Download the kit.** On this page, click the green **Code** button, then **Download ZIP**, and unpack it. Or, with git: `git clone https://github.com/Veyond-Organization/larryos-starter-kit.git my-larryos`
-2. **Put the folder where it will live.** To have it backed up, put it inside your Google Drive or OneDrive folder first: [How do I back up my LarryOS memory to Google Drive or OneDrive?](https://initial1.com/book/back-up-larryos-memory-to-google-drive-or-onedrive)
+2. **Put the folder where it will live.** To have it backed up, put it inside your Google Drive or OneDrive folder first. That page also shows how to move Claude's own notes into the folder, as a `memory` folder: [How do I back up my LarryOS memory to Google Drive or OneDrive?](https://initial1.com/book/back-up-larryos-memory-to-google-drive-or-onedrive)
 3. **Start Claude Code in the folder.**
    - Windows: open the folder in File Explorer, click the address bar, type `powershell` and press **Enter**. Type `claude` and press **Enter**.
    - Mac: open **Terminal**, type `cd ` with a space after it, drag the folder into the window, press **Return**, then type `claude` and press **Return**.
@@ -34,11 +34,11 @@ At the end of a working session, type `/wrap`. The next session starts where you
 | The team file | `TEAM.md` | Who is on the team and when to reach for them. | [How do I create a subagent?](https://initial1.com/book/create-a-subagent) |
 | The team | `.claude/agents/` | **Pax** (researcher), **Nolan** (head of people), **Quinn** (QA). | [Hire new team members with Pax and Nolan](https://initial1.com/book/hire-a-team-member-with-a-researcher-and-a-head-of-people) |
 | Skills | `.claude/skills/` | `/onboard` opens a subject, `/wrap` closes a session. | [How do I create a skill?](https://initial1.com/book/create-a-skill) |
-| Memory | `memory/` | Durable facts, one file per fact, one index. | [How does LarryOS remember things?](https://initial1.com/book/how-larryos-remembers-things) |
+| Memory | `CLAUDE.md` and auto memory | Your instructions live in `CLAUDE.md` and the files it imports. Facts Claude learns go into auto memory, Claude Code's own notes, kept outside this folder until you move them in. | [How does LarryOS remember things?](https://initial1.com/book/how-larryos-remembers-things), then [back it up](https://initial1.com/book/back-up-larryos-memory-to-google-drive-or-onedrive) |
 | Work in progress | `SESSION_STATE.md`, `LOG.md` | What is moving now, and what was done. | [Keep track of work across sessions](https://initial1.com/book/keep-track-of-work-across-sessions) |
 | Subjects | `initiatives/` | One folder per subject, each with a `BRIEF.md` and a `LOG.md`. | [Keep one folder per subject](https://initial1.com/book/keep-one-folder-per-subject) |
 | Guardrails | `guardrails/` | Hard limits: mail, calendar, deleting, secrets. | [Set hard limits LarryOS never crosses](https://initial1.com/book/set-hard-limits-larryos-never-crosses) |
-| A hook | `.claude/hooks/no-delete.sh` | Refuses any command that deletes a file, in every permission mode. | [Make Claude Code refuse an action with a hook](https://initial1.com/book/make-claude-code-refuse-an-action-with-a-hook) |
+| A hook | `.claude/hooks/no-delete.sh` | Refuses the common delete commands (such as `rm`, `del`, `Remove-Item`, `git clean`), in every permission mode. A safety net, not a wall: a command written to hide a delete can still get through. | [Make Claude Code refuse an action with a hook](https://initial1.com/book/make-claude-code-refuse-an-action-with-a-hook) |
 | Deny rules | `.claude/settings.json` | Claude Code never reads `.env` files or the `secrets/` folder. | [Set hard limits LarryOS never crosses](https://initial1.com/book/set-hard-limits-larryos-never-crosses) |
 | Recycling | `recycling/` | Nothing is deleted. Old things move here. | [Keep one folder per subject](https://initial1.com/book/keep-one-folder-per-subject) |
 
